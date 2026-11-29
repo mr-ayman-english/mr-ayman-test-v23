@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mr. Ayman for Windows</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1c2b3a}button{font-size:18px;padding:14px 22px;border:0;border-radius:10px;background:#7a1f2b;color:#fff;cursor:pointer}#s{margin-top:14px;color:#555}li{margin:6px 0}</style></head><body>
+<h1>Mr. Ayman for Windows</h1><p>Test version, grades 5 to 12.</p>
+<button id="b">Download the installer</button><div id="s"></div>
+<ol><li>Press the button and save <b>MrAyman-Setup.exe</b>.</li><li>Open it. If Windows says "protected your PC", press <b>More info</b>, then <b>Run anyway</b> (the file is not code-signed).</li><li>A shortcut named <b>Mr. Ayman</b> appears on the Desktop and in the Start menu.</li></ol>
+<script>
+var N=5,s=document.getElementById('s');
+document.getElementById('b').onclick=async function(){try{
+ var t='';for(var i=1;i<=N;i++){s.textContent='Loading part '+i+' of '+N+' ...';var r=await fetch('win-'+i+'.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('part '+i);t+=(await r.text()).replace(/\s+/g,'')}
+ s.textContent='Preparing the file ...';var bin=atob(t),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+ var ds=new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')));var blob=await ds.blob();
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([blob],{type:'application/octet-stream'}));a.download='MrAyman-Setup.exe';document.body.appendChild(a);a.click();s.textContent='Done. Open MrAyman-Setup.exe from your Downloads.'
+}catch(e){s.textContent='Download failed: '+e.message+'. Open this page in Edge or Chrome and try again.'}};
+</script></body></html>
