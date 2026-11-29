@@ -4,7 +4,7 @@
 <button id="b">Download the installer</button><div id="s"></div>
 <ol><li>Press the button and save <b>MrAyman-Setup.exe</b>.</li><li>Open it. If Windows says "protected your PC", press <b>More info</b>, then <b>Run anyway</b> (the file is not code-signed).</li><li>A shortcut named <b>Mr. Ayman</b> appears on the Desktop and in the Start menu.</li></ol>
 <script>
-var N=5,s=document.getElementById('s');
+var N=18,s=document.getElementById('s');
 document.getElementById('b').onclick=async function(){try{
  var t='';for(var i=1;i<=N;i++){s.textContent='Loading part '+i+' of '+N+' ...';var r=await fetch('win-'+i+'.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('part '+i);t+=(await r.text()).replace(/\s+/g,'')}
  s.textContent='Preparing the file ...';var bin=atob(t),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
